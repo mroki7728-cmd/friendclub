@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের বন্ধু মহল - Friends Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 1px solid #334155;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 65vh;
+        }
+
+        /* Page Sections Switch Control */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Friends Grid */
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Card Style */
+        .friend-card {
+            background-color: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .friend-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+            border-color: #38bdf8;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .friend-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.4s ease;
+        }
+
+        .friend-card:hover .friend-img {
+            transform: scale(1.05);
+        }
+
+        .friend-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .friend-name {
+            font-size: 1.3rem;
+            color: #f1f5f9;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .friend-nickname {
+            color: #38bdf8;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .friend-quote {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+
+        /* Separate Details Page View */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+
+        .details-card {
+            background-color: #1e293b;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .details-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 4px solid #38bdf8;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .details-title {
+            font-size: 2rem;
+            color: #f8fafc;
+            margin-bottom: 5px;
+        }
+
+        .details-sub {
+            color: #38bdf8;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .details-box {
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+            background: #0f172a;
+            padding: 20px 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .details-box p {
+            margin-bottom: 12px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 8px;
+        }
+
+        .details-box p:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .details-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>👥 আমাদের বন্ধু মহল</h1>
+        <p>জীবনের সেরা স্মৃতি ও বন্ধুদের অ্যালবাম</p>
+    </header>
+
+    <div class="container">
+
+        <!-- ১. প্রধান গ্যালাড্রি পেজ (Gallery Section) -->
+        <section id="gallery-page" class="page-section active-section">
+            <div class="friends-grid">
+
+                <!-- বন্ধু ১ -->
+                <div class="friend-card" onclick="openDetailPage('MD RIFAT HOSSEN', 'নিকনেম: ড্যাশিং', 'rifat.jpeg', 'সিম্পল থাকতে পছন্দ করে, আড্ডার মূল আকর্ষণ।', '০১৭০০-০০০০০', 'বাংলাদেশ')">
+                    <div class="img-container">
+                        <img src="rifat.jpeg" alt="MD RIFAT HOSSEN" class="friend-img">
+                    </div>
+                    <div class="friend-info">
+                        <div class="friend-name">MD RIFAT HOSSEN</div>
+                        <div class="friend-nickname">"স্মার্ট অ্যান্ড কুল"</div>
+                        <div class="friend-quote">"নিজের স্টাইলে চলো, জীবন সুন্দর।"</div>
+                    </div>
+                </div>
+
+                <!-- বন্ধু ২ -->
+                <div class="friend-card" onclick="openDetailPage('ABDULLAH ALL BASIR ', 'Nikname: Kalu', 'apu.jpg',)">
+                    <div class="img-container">
+                        <img src="apu.jpg" alt="ABDULLAH ALL BASIR " class="friend-img">
+                    </div>
+                    <div class="friend-info">
+                        <div class="friend-name">ABDULLAH ALL BASIR</div>
+                        <div class="friend-nickname">"!KALU!"</div>
+                        <div class="friend-quote">"খেলার মাঠে ও জীবনে লড়াই থামানো যাবে না।"</div>
+                    </div>
+                </div>
+
+                <!-- বন্ধু ৩ -->
+                <div class="friend-card" onclick="openDetailPage('MD MEHEDI HASSAN', 'Nikname: Laidu', 'mehedi.jpg',)">
+                    <div class="img-container">
+                        <img src="mehedi.jpg" alt="MD MEHEDI HASSAN" class="friend-img">
+                    </div>
+                    <div class="friend-info">
+                        <div class="friend-name">MD MEHEDI HASSAN</div>
+                        <div class="friend-nickname">"!Laidu!"</div>
+                        <div class="friend-quote">"প্রকৃতির কাছাকাছি থাকাটা শান্তির।"</div>
+                    </div>
+                </div>
+
+                 <!-- বন্ধু 4 -->
+                <div class="friend-card" onclick="openDetailPage('ARKO ', 'Nikname: JAURA', 'arko.jpg',)">
+                    <div class="img-container">
+                        <img src="arko.jpg" alt="ARKO" class="friend-img">
+                    </div>
+                    <div class="friend-info">
+                        <div class="friend-name">ARKO</div>
+                        <div class="friend-nickname">"!JAURA!"</div>
+                        <div class="friend-quote">"প্রকৃতির কাছাকাছি থাকাটা শান্তির।"</div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- ২. পৃথক ডিটেইলস পেজ ভিউ (Details Section) -->
+        <section id="details-page" class="page-section">
+            <button class="back-btn" onclick="showGalleryPage()">← গ্যালারিতে ফিরে যান</button>
+            <div class="details-card">
+                <img id="dImg" src="" alt="Friend Photo" class="details-img">
+                <h2 id="dName" class="details-title">নাম</h2>
+                <div id="dNick" class="details-sub">নিকনেম</div>
+                <div class="details-box">
+                    <p><strong>পরিচিতি:</strong> <span id="dDesc">...</span></p>
+                    <p><strong>যোগাযোগ:</strong> <span id="dPhone">...</span></p>
+                    <p><strong>ঠিকানা:</strong> <span id="dLoc">...</span></p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; ২০২৬ আমাদের বন্ধু মহল | ভালোবাসার বন্ধন চিরকাল</p>
+    </footer>
+
+    <script>
+        function openDetailPage(name, nick, img, desc, phone, loc) {
+            document.getElementById('dName').innerText = name;
+            document.getElementById('dNick').innerText = nick;
+            document.getElementById('dImg').src = img;
+            document.getElementById('dDesc').innerText = desc;
+            document.getElementById('dPhone').innerText = phone;
+            document.getElementById('dLoc').innerText = loc;
+
+            document.getElementById('gallery-page').classList.remove('active-section');
+            document.getElementById('details-page').classList.add('active-section');
+
+            window.scrollTo(0, 0);
+        }
+
+        function showGalleryPage() {
+            document.getElementById('details-page').classList.remove('active-section');
+            document.getElementById('gallery-page').classList.add('active-section');
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAsOLdobpQYwJDzznPyXdK_RfA7hLOfVfc",
+    authDomain: "some-9900f.firebaseapp.com",
+    projectId: "some-9900f",
+    storageBucket: "some-9900f.firebasestorage.app",
+    messagingSenderId: "198883475833",
+    appId: "1:198883475833:web:b02618cf6ed76e5d506fa8",
+    measurementId: "G-XP0X22PS07"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>
